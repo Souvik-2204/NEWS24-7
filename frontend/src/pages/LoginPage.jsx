@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth, DEMO_ACCOUNTS } from '../context/AuthContext';
-import { Lock, Mail, Key, Sparkles, AlertCircle, ArrowRight } from 'lucide-react';
+import { Lock, Mail, Key, Sparkles, AlertCircle } from 'lucide-react';
 
 export const LoginPage = () => {
   const [email, setEmail] = useState('');
@@ -34,16 +34,18 @@ export const LoginPage = () => {
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md bg-white border border-[#ded5c2] rounded-3xl p-8 shadow-xl space-y-6 text-[#1c1917]">
+      <div className="w-full max-w-md bg-white border border-[#dce3d1] rounded-[2rem] p-8 shadow-xl space-y-6 text-[#152c21]">
         
-        {/* Masthead Branding */}
         <div className="text-center space-y-2">
           <Link to="/" className="inline-block">
-            <h2 className="font-serif text-3xl font-black text-[#1c1917]">
-              NEWS <span className="text-[#946638] italic">24</span><span className="text-[#b8895b]">*</span>7
+            <h2 className="font-sans tracking-[-0.04em] text-3xl font-bold text-[#152c21]">
+              NEWS{' '}
+              <span className="px-2 py-0.5 rounded-full bg-[#e6eed8] text-[#2c3f1d] text-2xl font-semibold">
+                24*7
+              </span>
             </h2>
           </Link>
-          <p className="text-xs text-[#786f63] uppercase tracking-widest font-mono font-bold">
+          <p className="text-xs text-[#566355] uppercase tracking-widest font-mono font-bold">
             Accredited Subscriber Sign In
           </p>
         </div>
@@ -56,16 +58,15 @@ export const LoginPage = () => {
         )}
 
         {demoMessage && (
-          <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs flex items-center space-x-2">
-            <Sparkles className="w-4 h-4 shrink-0 text-emerald-600" />
+          <div className="p-3.5 rounded-xl bg-[#eef2e6] border border-[#cfe0b6] text-[#152c21] text-xs flex items-center space-x-2">
+            <Sparkles className="w-4 h-4 shrink-0 text-[#4b612e]" />
             <span>{demoMessage}</span>
           </div>
         )}
 
-        {/* Login Form */}
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-[#1c1917] uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-semibold text-[#152c21] uppercase tracking-wider mb-1.5">
               Email Address
             </label>
             <div className="relative">
@@ -75,14 +76,14 @@ export const LoginPage = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@news247.global"
-                className="w-full bg-[#faf7f2] border border-[#ded5c2] focus:border-[#946638] text-xs text-[#1c1917] rounded-xl pl-10 pr-4 py-3 outline-none transition-colors"
+                className="w-full bg-[#f7f8f3] border border-[#dce3d1] focus:border-[#5c723b] text-xs text-[#152c21] rounded-xl pl-10 pr-4 py-3 outline-none transition-colors"
               />
-              <Mail className="w-4 h-4 text-[#786f63] absolute left-3.5 top-3.5" />
+              <Mail className="w-4 h-4 text-[#566355] absolute left-3.5 top-3.5" />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#1c1917] uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-semibold text-[#152c21] uppercase tracking-wider mb-1.5">
               Password
             </label>
             <div className="relative">
@@ -92,25 +93,24 @@ export const LoginPage = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full bg-[#faf7f2] border border-[#ded5c2] focus:border-[#946638] text-xs text-[#1c1917] rounded-xl pl-10 pr-4 py-3 outline-none transition-colors"
+                className="w-full bg-[#f7f8f3] border border-[#dce3d1] focus:border-[#5c723b] text-xs text-[#152c21] rounded-xl pl-10 pr-4 py-3 outline-none transition-colors"
               />
-              <Lock className="w-4 h-4 text-[#786f63] absolute left-3.5 top-3.5" />
+              <Lock className="w-4 h-4 text-[#566355] absolute left-3.5 top-3.5" />
             </div>
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-full bg-[#946638] hover:bg-[#7e552d] text-white font-bold text-xs uppercase tracking-wider transition-all duration-200 hover:scale-[1.01] shadow-md disabled:opacity-50"
+            className="w-full py-3 rounded-full bg-[#152c21] hover:bg-[#224433] text-white font-semibold text-xs uppercase tracking-wider transition-all duration-200 hover:scale-[1.01] shadow-md disabled:opacity-50"
           >
             {loading ? 'Authenticating...' : 'Sign In to NEWS 24*7'}
           </button>
         </form>
 
-        {/* Demo Accounts Quick-Select Box */}
-        <div className="pt-4 border-t border-[#ded5c2]">
-          <p className="text-[11px] font-bold text-[#946638] uppercase tracking-wider mb-2 flex items-center space-x-1">
-            <Key className="w-3.5 h-3.5 text-[#946638]" />
+        <div className="pt-4 border-t border-[#e9eee0]">
+          <p className="text-[11px] font-bold text-[#4b612e] uppercase tracking-wider mb-2 flex items-center space-x-1">
+            <Key className="w-3.5 h-3.5 text-[#4b612e]" />
             <span>Instant Demo Login (1-Click)</span>
           </p>
           <div className="grid grid-cols-2 gap-2 text-[11px]">
@@ -119,18 +119,18 @@ export const LoginPage = () => {
                 key={acc.email}
                 type="button"
                 onClick={() => pickDemoAccount(acc.email)}
-                className="p-2 rounded-xl bg-[#faf7f2] hover:bg-[#f2ece0] border border-[#ded5c2] text-left transition-colors"
+                className="p-2.5 rounded-xl bg-[#f7f8f3] hover:bg-[#eef2e6] border border-[#dce3d1] text-left transition-colors"
               >
-                <span className="font-bold text-[#1c1917] block truncate">{acc.role}</span>
-                <span className="text-[10px] text-[#786f63] block truncate">{acc.name}</span>
+                <span className="font-bold text-[#152c21] block truncate">{acc.role}</span>
+                <span className="text-[10px] text-[#566355] block truncate">{acc.name}</span>
               </button>
             ))}
           </div>
         </div>
 
-        <p className="text-center text-xs text-[#786f63]">
+        <p className="text-center text-xs text-[#566355]">
           Don't have an account?{' '}
-          <Link to="/register" className="text-[#946638] hover:underline font-bold">
+          <Link to="/register" className="text-[#4b612e] hover:underline font-bold">
             Create Reader Account
           </Link>
         </p>

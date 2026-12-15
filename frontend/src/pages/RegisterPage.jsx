@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Lock, Mail, User, AlertCircle, Sparkles } from 'lucide-react';
+import { Lock, Mail, User, AlertCircle } from 'lucide-react';
 
 export const RegisterPage = () => {
   const [name, setName] = useState('');
@@ -29,15 +29,18 @@ export const RegisterPage = () => {
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md bg-white border border-[#ded5c2] rounded-3xl p-8 shadow-xl space-y-6 text-[#1c1917]">
+      <div className="w-full max-w-md bg-white border border-[#dce3d1] rounded-[2rem] p-8 shadow-xl space-y-6 text-[#152c21]">
         
         <div className="text-center space-y-2">
           <Link to="/" className="inline-block">
-            <h2 className="font-serif text-3xl font-black text-[#1c1917]">
-              NEWS <span className="text-[#946638] italic">24</span><span className="text-[#b8895b]">*</span>7
+            <h2 className="font-sans tracking-[-0.04em] text-3xl font-bold text-[#152c21]">
+              NEWS{' '}
+              <span className="px-2 py-0.5 rounded-full bg-[#e6eed8] text-[#2c3f1d] text-2xl font-semibold">
+                24*7
+              </span>
             </h2>
           </Link>
-          <p className="text-xs text-[#786f63] uppercase tracking-widest font-mono font-bold">
+          <p className="text-xs text-[#566355] uppercase tracking-widest font-mono font-bold">
             Create Reader Membership
           </p>
         </div>
@@ -51,7 +54,7 @@ export const RegisterPage = () => {
 
         <form onSubmit={handleRegister} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-[#1c1917] uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-semibold text-[#152c21] uppercase tracking-wider mb-1.5">
               Full Legal Name
             </label>
             <div className="relative">
@@ -61,14 +64,14 @@ export const RegisterPage = () => {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Lord Byron"
-                className="w-full bg-[#faf7f2] border border-[#ded5c2] focus:border-[#946638] text-xs text-[#1c1917] rounded-xl pl-10 pr-4 py-3 outline-none transition-colors"
+                className="w-full bg-[#f7f8f3] border border-[#dce3d1] focus:border-[#5c723b] text-xs text-[#152c21] rounded-xl pl-10 pr-4 py-3 outline-none transition-colors"
               />
-              <User className="w-4 h-4 text-[#786f63] absolute left-3.5 top-3.5" />
+              <User className="w-4 h-4 text-[#566355] absolute left-3.5 top-3.5" />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#1c1917] uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-semibold text-[#152c21] uppercase tracking-wider mb-1.5">
               Email Address
             </label>
             <div className="relative">
@@ -78,14 +81,14 @@ export const RegisterPage = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@news247.global"
-                className="w-full bg-[#faf7f2] border border-[#ded5c2] focus:border-[#946638] text-xs text-[#1c1917] rounded-xl pl-10 pr-4 py-3 outline-none transition-colors"
+                className="w-full bg-[#f7f8f3] border border-[#dce3d1] focus:border-[#5c723b] text-xs text-[#152c21] rounded-xl pl-10 pr-4 py-3 outline-none transition-colors"
               />
-              <Mail className="w-4 h-4 text-[#786f63] absolute left-3.5 top-3.5" />
+              <Mail className="w-4 h-4 text-[#566355] absolute left-3.5 top-3.5" />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#1c1917] uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-semibold text-[#152c21] uppercase tracking-wider mb-1.5">
               Password
             </label>
             <div className="relative">
@@ -95,20 +98,20 @@ export const RegisterPage = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full bg-[#faf7f2] border border-[#ded5c2] focus:border-[#946638] text-xs text-[#1c1917] rounded-xl pl-10 pr-4 py-3 outline-none transition-colors"
+                className="w-full bg-[#f7f8f3] border border-[#dce3d1] focus:border-[#5c723b] text-xs text-[#152c21] rounded-xl pl-10 pr-4 py-3 outline-none transition-colors"
               />
-              <Lock className="w-4 h-4 text-[#786f63] absolute left-3.5 top-3.5" />
+              <Lock className="w-4 h-4 text-[#566355] absolute left-3.5 top-3.5" />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#1c1917] uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-semibold text-[#152c21] uppercase tracking-wider mb-1.5">
               Account Accreditation Type
             </label>
             <select
               value={role}
               onChange={(e) => setRole(e.target.value)}
-              className="w-full bg-[#faf7f2] border border-[#ded5c2] focus:border-[#946638] text-xs text-[#1c1917] rounded-xl px-4 py-3 outline-none"
+              className="w-full bg-[#f7f8f3] border border-[#dce3d1] focus:border-[#5c723b] text-xs text-[#152c21] rounded-xl px-4 py-3 outline-none"
             >
               <option value="Free Reader">Free Reader (Standard Dispatches)</option>
               <option value="Subscriber">Subscriber (Full Access Tier)</option>
@@ -121,15 +124,15 @@ export const RegisterPage = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-full bg-[#946638] hover:bg-[#7e552d] text-white font-bold text-xs uppercase tracking-wider transition-all duration-200 hover:scale-[1.01] shadow-md disabled:opacity-50"
+            className="w-full py-3 rounded-full bg-[#152c21] hover:bg-[#224433] text-white font-semibold text-xs uppercase tracking-wider transition-all duration-200 hover:scale-[1.01] shadow-md disabled:opacity-50"
           >
             {loading ? 'Creating Credentials...' : 'Register Account'}
           </button>
         </form>
 
-        <p className="text-center text-xs text-[#786f63]">
+        <p className="text-center text-xs text-[#566355]">
           Already have an account?{' '}
-          <Link to="/login" className="text-[#946638] hover:underline font-bold">
+          <Link to="/login" className="text-[#4b612e] hover:underline font-bold">
             Sign In Here
           </Link>
         </p>

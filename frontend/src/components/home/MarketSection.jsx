@@ -7,12 +7,20 @@ import {
   Tooltip,
   ResponsiveContainer
 } from 'recharts';
-import { TrendingUp, TrendingDown, ArrowUpRight, DollarSign, Activity, RefreshCw } from 'lucide-react';
+import {
+  TrendingUp,
+  TrendingDown,
+  ArrowUpRight,
+  Activity,
+  LayoutGrid,
+  Sparkles,
+  CalendarClock
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useNews } from '../../context/NewsContext';
 
 export const MarketSection = () => {
-  const { markets, refreshGlobalData } = useNews();
+  const { markets } = useNews();
   const [selectedMarketTab, setSelectedMarketTab] = useState('indian'); // 'indian' | 'global'
   const [activeTimeframe, setActiveTimeframe] = useState('1D'); // '1D' | '1W' | '1M' | '1Y'
   const [selectedSymbolId, setSelectedSymbolId] = useState('nifty50');
@@ -90,7 +98,6 @@ export const MarketSection = () => {
   const currentIndices = selectedMarketTab === 'indian' ? (data.indianIndices || []) : (data.globalIndices || []);
   const activeIndex = currentIndices.find((idx) => idx.id === selectedSymbolId) || currentIndices[0] || (data.indianIndices?.[0]);
 
-  // Extract chart series for active index and timeframe
   const chartData = activeIndex?.history?.[activeTimeframe] || [
     { time: '09:30', value: 25700 },
     { time: '11:00', value: 25780 },
@@ -99,30 +106,28 @@ export const MarketSection = () => {
   ];
 
   return (
-    <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <section id="market-intelligence" className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       {/* Header Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-[#ded5c2] gap-4">
+      <div className="flex flex-col md:flex-row md:items-end justify-between pb-6 border-b border-[#e1e6d8] gap-4">
         <div>
-          <div className="flex items-center space-x-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse" />
-            <span className="text-[11px] font-bold text-[#946638] uppercase tracking-widest">
-              Financial Intelligence
-            </span>
-          </div>
-          <h2 className="font-serif text-2xl md:text-3xl font-bold text-[#1c1917] mt-1">
+          <span className="inline-flex items-center space-x-1.5 text-[11px] font-semibold text-[#4b612e] uppercase tracking-[0.16em]">
+            <LayoutGrid className="w-3 h-3 text-[#5c723b]" />
+            <span>Financial Intelligence</span>
+          </span>
+          <h2 className="font-sans text-2xl md:text-4xl font-medium tracking-[-0.03em] text-[#152c21] mt-1.5">
             Global & Indian Stock Exchanges
           </h2>
         </div>
 
         {/* Currency Ticker Pill */}
-        <div className="flex items-center space-x-3 overflow-x-auto no-scrollbar">
+        <div className="flex items-center space-x-2.5 overflow-x-auto no-scrollbar">
           {data.currencies?.map((curr) => (
             <div
               key={curr.symbol}
-              className="px-3 py-1.5 rounded-xl bg-white border border-[#ded5c2] text-xs flex items-center space-x-2 shrink-0 shadow-sm"
+              className="px-3.5 py-1.5 rounded-full bg-white border border-[#dce3d1] text-xs flex items-center space-x-2 shrink-0 shadow-sm"
             >
-              <span className="font-bold text-[#1c1917]">{curr.symbol}</span>
-              <span className="text-[#574f45] font-mono">{curr.rate}</span>
+              <span className="font-semibold text-[#152c21]">{curr.symbol}</span>
+              <span className="text-[#566355] font-mono">{curr.rate}</span>
               <span className={`text-[10px] font-mono font-bold ${curr.percent >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
                 {curr.percent >= 0 ? `+${curr.percent}%` : `${curr.percent}%`}
               </span>
@@ -131,39 +136,115 @@ export const MarketSection = () => {
 
           <Link
             to="/markets"
-            className="px-3 py-1.5 rounded-xl bg-[#f2ece0] hover:bg-[#eae2d2] text-[#784f27] border border-[#d3c4b0] text-xs font-bold flex items-center space-x-1 shrink-0 transition-colors"
+            className="px-4 py-1.5 rounded-full bg-[#152c21] hover:bg-[#224433] text-white text-xs font-semibold flex items-center space-x-1 shrink-0 transition-colors shadow-sm"
           >
             <span>Full Terminal</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#c8dbab]" />
           </Link>
         </div>
       </div>
 
-      {/* Main Grid: Indices cards, Chart, and Gainers/Losers */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+      {/* Signature Avela Olive-Moss Feature Cards Row (matching Smart Operations & Intelligent Care) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+        {/* Card 1: Smart Market Operations */}
+        <div className="group">
+          <div className="avela-olive-card rounded-[1.5rem] p-6 text-white relative overflow-hidden">
+            <div className="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl p-4 space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-2 text-xs font-medium text-white/90">
+                  <CalendarClock className="w-4 h-4 text-[#d9e6c1]" />
+                  <span>Intraday Sessions</span>
+                </div>
+                <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-white/20 text-white font-semibold">
+                  LIVE FEED
+                </span>
+              </div>
+              <div className="grid grid-cols-3 gap-2 pt-1 text-center">
+                <div className="bg-white/10 rounded-xl p-2 border border-white/15">
+                  <span className="text-[10px] text-white/75 block">NIFTY 50</span>
+                  <span className="text-sm font-bold font-mono">{data.indianIndices?.[0]?.current?.toLocaleString('en-IN') || '25,890'}</span>
+                </div>
+                <div className="bg-white text-[#152c21] rounded-xl p-2 shadow-sm">
+                  <span className="text-[10px] text-[#4b612e] font-bold block">SENSEX</span>
+                  <span className="text-sm font-bold font-mono">{data.indianIndices?.[1]?.current?.toLocaleString('en-IN') || '84,920'}</span>
+                </div>
+                <div className="bg-white/10 rounded-xl p-2 border border-white/15">
+                  <span className="text-[10px] text-white/75 block">BANK NIFTY</span>
+                  <span className="text-sm font-bold font-mono">{data.indianIndices?.[2]?.current?.toLocaleString('en-IN') || '54,210'}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="pt-3 px-1">
+            <h3 className="font-sans text-lg font-medium text-[#152c21] tracking-tight">Smart Market Operations</h3>
+            <p className="text-xs text-[#566355] mt-0.5">
+              Streamline multi-exchange tracking across NSE, BSE, and Wall Street in real time.
+            </p>
+          </div>
+        </div>
+
+        {/* Card 2: Intelligent Telemetry */}
+        <div className="group">
+          <div className="avela-olive-card rounded-[1.5rem] p-6 text-white relative overflow-hidden">
+            <div className="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl p-4 space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-2 text-xs font-medium text-white/90">
+                  <Activity className="w-4 h-4 text-[#d9e6c1]" />
+                  <span>Macro Pulse Summary</span>
+                </div>
+                <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-white text-[#152c21] font-bold">
+                  +0.99% NASDAQ
+                </span>
+              </div>
+              <p className="text-xs text-white/90 leading-relaxed">
+                Disinflation momentum and institutional inflows are driving broad-based liquidity across tech and banking indices.
+              </p>
+              <div className="flex items-center justify-between pt-1">
+                <span className="text-[10px] text-[#dce6cb] font-mono">READY FOR PORTFOLIO REVIEW</span>
+                <Link
+                  to="/markets"
+                  className="inline-flex items-center space-x-1 text-[11px] font-semibold bg-white/20 hover:bg-white/30 px-3 py-1 rounded-full transition-colors"
+                >
+                  <Sparkles className="w-3 h-3" />
+                  <span>Open Terminal</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+          <div className="pt-3 px-1">
+            <h3 className="font-sans text-lg font-medium text-[#152c21] tracking-tight">Intelligent Market Synthesis</h3>
+            <p className="text-xs text-[#566355] mt-0.5">
+              Give analysts and readers instant clarity with AI-assisted macro and sector insights.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Interactive Chart & Movers Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-8">
         
         {/* Left Col: Index cards and Chart */}
-        <div className="lg:col-span-8 space-y-6">
+        <div className="lg:col-span-8 space-y-5">
           
-          {/* Market Tab Selector (Indian vs Global) */}
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2 bg-[#ede5d6] p-1 rounded-xl border border-[#ded5c2]">
+          {/* Market Tab Selector */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center space-x-1.5 bg-[#eef2e6] p-1 rounded-full border border-[#dce3d1]">
               <button
                 onClick={() => { setSelectedMarketTab('indian'); setSelectedSymbolId('nifty50'); }}
-                className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-colors ${
                   selectedMarketTab === 'indian'
-                    ? 'bg-[#946638] text-white shadow-sm'
-                    : 'text-[#574f45] hover:text-[#1c1917]'
+                    ? 'bg-[#152c21] text-white shadow-sm'
+                    : 'text-[#566355] hover:text-[#152c21]'
                 }`}
               >
                 Indian Indices (NSE / BSE)
               </button>
               <button
                 onClick={() => { setSelectedMarketTab('global'); setSelectedSymbolId('nasdaq'); }}
-                className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-colors ${
                   selectedMarketTab === 'global'
-                    ? 'bg-[#946638] text-white shadow-sm'
-                    : 'text-[#574f45] hover:text-[#1c1917]'
+                    ? 'bg-[#152c21] text-white shadow-sm'
+                    : 'text-[#566355] hover:text-[#152c21]'
                 }`}
               >
                 International (Wall St, Europe, Asia)
@@ -171,15 +252,15 @@ export const MarketSection = () => {
             </div>
 
             {/* Timeframe selector */}
-            <div className="flex items-center space-x-1 bg-[#ede5d6] p-1 rounded-xl border border-[#ded5c2]">
+            <div className="flex items-center space-x-1 bg-[#eef2e6] p-1 rounded-full border border-[#dce3d1]">
               {['1D', '1W', '1M', '1Y'].map((tf) => (
                 <button
                   key={tf}
                   onClick={() => setActiveTimeframe(tf)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors ${
+                  className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-colors ${
                     activeTimeframe === tf
-                      ? 'bg-white text-[#1c1917] shadow-sm'
-                      : 'text-[#574f45] hover:text-[#1c1917]'
+                      ? 'bg-white text-[#152c21] shadow-sm'
+                      : 'text-[#566355] hover:text-[#152c21]'
                   }`}
                 >
                   {tf}
@@ -199,20 +280,20 @@ export const MarketSection = () => {
                   onClick={() => setSelectedSymbolId(idx.id)}
                   className={`p-4 rounded-2xl border cursor-pointer transition-all duration-200 ${
                     isSelected
-                      ? 'bg-white border-[#946638] shadow-md ring-1 ring-[#946638]/20'
-                      : 'bg-white/80 border-[#ded5c2] hover:border-[#bda588] hover:bg-white'
+                      ? 'bg-white border-[#5c723b] shadow-md ring-1 ring-[#5c723b]/25'
+                      : 'bg-white/85 border-[#e1e6d8] hover:border-[#b6c5a3] hover:bg-white'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#1c1917]">{idx.name}</span>
+                    <span className="text-xs font-semibold text-[#152c21]">{idx.name}</span>
                     {isPositive ? (
-                      <TrendingUp className="w-3.5 h-3.5 text-emerald-600" />
+                      <TrendingUp className="w-3.5 h-3.5 text-[#4b612e]" />
                     ) : (
                       <TrendingDown className="w-3.5 h-3.5 text-rose-600" />
                     )}
                   </div>
                   <div className="mt-2">
-                    <span className="text-lg font-bold font-mono text-[#1c1917]">
+                    <span className="text-lg font-bold font-mono text-[#152c21]">
                       {idx.current?.toLocaleString('en-IN')}
                     </span>
                     <div className="flex items-center space-x-1.5 mt-0.5 text-xs font-mono">
@@ -230,21 +311,21 @@ export const MarketSection = () => {
           </div>
 
           {/* Interactive Recharts AreaChart Card */}
-          <div className="glass-card rounded-2xl p-5 border border-[#ded5c2]">
+          <div className="glass-card rounded-[1.5rem] p-5 border border-[#dce3d1]">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h4 className="font-serif text-base font-bold text-[#1c1917] flex items-center space-x-2">
+                <h4 className="font-sans text-base font-semibold text-[#152c21] flex items-center space-x-2">
                   <span>{activeIndex?.name} Performance Curve</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-[#f2ece0] text-[#784f27] font-mono font-bold">
-                    {activeTimeframe} Interval
+                  <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#eef2e6] text-[#4b612e] font-mono font-bold">
+                    {activeTimeframe}
                   </span>
                 </h4>
-                <p className="text-[11px] text-[#786f63]">
+                <p className="text-[11px] text-[#566355]">
                   Real-time tick aggregation • Source: National Stock Exchange / Bloomberg Financial
                 </p>
               </div>
               <div className="text-right">
-                <span className="text-xl font-bold font-mono text-[#1c1917]">
+                <span className="text-xl font-bold font-mono text-[#152c21]">
                   {activeIndex?.current?.toLocaleString()}
                 </span>
                 <span className="text-xs text-emerald-700 font-mono font-bold block">
@@ -253,35 +334,34 @@ export const MarketSection = () => {
               </div>
             </div>
 
-            {/* Recharts Area Container */}
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                   <defs>
-                    <linearGradient id="warmCamelMarketGradient" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#946638" stopOpacity={0.35} />
-                      <stop offset="95%" stopColor="#946638" stopOpacity={0.0} />
+                    <linearGradient id="avelaSageGradient" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#5c723b" stopOpacity={0.35} />
+                      <stop offset="95%" stopColor="#5c723b" stopOpacity={0.0} />
                     </linearGradient>
                   </defs>
-                  <XAxis dataKey="time" stroke="#b5a996" tick={{ fontSize: 11, fill: '#786f63' }} />
-                  <YAxis stroke="#b5a996" domain={['dataMin - 50', 'dataMax + 50']} tick={{ fontSize: 11, fill: '#786f63' }} />
+                  <XAxis dataKey="time" stroke="#b6c5a3" tick={{ fontSize: 11, fill: '#566355' }} />
+                  <YAxis stroke="#b6c5a3" domain={['dataMin - 50', 'dataMax + 50']} tick={{ fontSize: 11, fill: '#566355' }} />
                   <Tooltip
                     contentStyle={{
                       backgroundColor: '#ffffff',
-                      borderColor: '#ded5c2',
-                      borderRadius: '0.75rem',
-                      color: '#1c1917',
+                      borderColor: '#dce3d1',
+                      borderRadius: '1rem',
+                      color: '#152c21',
                       fontSize: '12px',
-                      boxShadow: '0 4px 12px rgba(0,0,0,0.08)'
+                      boxShadow: '0 8px 24px rgba(21,44,33,0.1)'
                     }}
                   />
                   <Area
                     type="monotone"
                     dataKey="value"
-                    stroke="#946638"
+                    stroke="#3f5226"
                     strokeWidth={2.5}
                     fillOpacity={1}
-                    fill="url(#warmCamelMarketGradient)"
+                    fill="url(#avelaSageGradient)"
                   />
                 </AreaChart>
               </ResponsiveContainer>
@@ -290,14 +370,13 @@ export const MarketSection = () => {
 
         </div>
 
-        {/* Right Col: Top Movers, Bluechips & Market Headlines */}
-        <div className="lg:col-span-4 space-y-6">
+        {/* Right Col: Top Movers & Briefing */}
+        <div className="lg:col-span-4 space-y-5">
           
-          {/* Top Gainers & Losers Box */}
-          <div className="glass-card rounded-2xl p-5 border border-[#ded5c2]">
-            <h3 className="font-serif text-base font-bold text-[#1c1917] mb-3 flex items-center justify-between">
+          <div className="glass-card rounded-[1.5rem] p-5 border border-[#dce3d1]">
+            <h3 className="font-sans text-base font-semibold text-[#152c21] mb-3 flex items-center justify-between">
               <span>Market Movers</span>
-              <span className="text-[10px] text-[#946638] uppercase tracking-wider font-sans font-bold">
+              <span className="text-[10px] text-[#4b612e] uppercase tracking-wider font-bold bg-[#eef2e6] px-2.5 py-0.5 rounded-full">
                 Dalal & Wall St
               </span>
             </h3>
@@ -308,13 +387,13 @@ export const MarketSection = () => {
                 Top Gainers
               </span>
               {data.topGainers?.slice(0, 3).map((stock) => (
-                <div key={stock.symbol} className="flex items-center justify-between p-2 rounded-xl bg-[#faf7f2] border border-[#ded5c2] text-xs">
+                <div key={stock.symbol} className="flex items-center justify-between p-2.5 rounded-xl bg-[#f7f8f3] border border-[#e4ead8] text-xs">
                   <div>
-                    <span className="font-bold text-[#1c1917]">{stock.symbol}</span>
-                    <p className="text-[10px] text-[#786f63] truncate max-w-[120px]">{stock.name}</p>
+                    <span className="font-bold text-[#152c21]">{stock.symbol}</span>
+                    <p className="text-[10px] text-[#566355] truncate max-w-[120px]">{stock.name}</p>
                   </div>
                   <div className="text-right font-mono">
-                    <span className="text-[#1c1917] font-semibold">₹{stock.price}</span>
+                    <span className="text-[#152c21] font-semibold">₹{stock.price}</span>
                     <span className="text-emerald-700 text-[10px] block font-bold">+{stock.percent}%</span>
                   </div>
                 </div>
@@ -327,35 +406,33 @@ export const MarketSection = () => {
                 Top Decliners
               </span>
               {data.topLosers?.slice(0, 2).map((stock) => (
-                <div key={stock.symbol} className="flex items-center justify-between p-2 rounded-xl bg-[#faf7f2] border border-[#ded5c2] text-xs">
+                <div key={stock.symbol} className="flex items-center justify-between p-2.5 rounded-xl bg-[#f7f8f3] border border-[#e4ead8] text-xs">
                   <div>
-                    <span className="font-bold text-[#1c1917]">{stock.symbol}</span>
-                    <p className="text-[10px] text-[#786f63] truncate max-w-[120px]">{stock.name}</p>
+                    <span className="font-bold text-[#152c21]">{stock.symbol}</span>
+                    <p className="text-[10px] text-[#566355] truncate max-w-[120px]">{stock.name}</p>
                   </div>
                   <div className="text-right font-mono">
-                    <span className="text-[#1c1917] font-semibold">₹{stock.price}</span>
+                    <span className="text-[#152c21] font-semibold">₹{stock.price}</span>
                     <span className="text-rose-700 text-[10px] block font-bold">{stock.percent}%</span>
                   </div>
                 </div>
               ))}
             </div>
-
           </div>
 
-          {/* Financial Editorial Dispatch Callout */}
-          <div className="p-5 rounded-2xl bg-gradient-to-br from-[#f5eee2] via-white to-[#ede3d2] border border-[#d9ccb6] shadow-sm">
-            <span className="text-[10px] font-bold text-[#946638] uppercase tracking-widest block mb-1">
-              Morning Bell Briefing
+          <div className="p-5 rounded-[1.5rem] bg-[#eef2e6] border border-[#d7e0c8] shadow-sm">
+            <span className="text-[10px] font-bold text-[#4b612e] uppercase tracking-[0.14em] block mb-1.5">
+              :: Morning Bell Briefing
             </span>
-            <h4 className="font-serif text-sm font-bold text-[#1c1917] leading-snug">
+            <h4 className="font-sans text-sm font-semibold text-[#152c21] leading-snug">
               Why central banks are quietly realigning balance sheets toward digital sovereign debt.
             </h4>
-            <p className="text-xs text-[#574f45] mt-2 leading-relaxed">
+            <p className="text-xs text-[#566355] mt-2 leading-relaxed">
               Subscribers receive our daily Wall Street & Dalal Street pre-market analysis at 08:00 IST.
             </p>
             <Link
               to="/markets"
-              className="mt-3 inline-flex items-center text-xs font-bold text-[#946638] hover:text-[#784f27]"
+              className="mt-3 inline-flex items-center text-xs font-bold text-[#152c21] hover:text-[#4b612e]"
             >
               <span>Explore Market Intelligence Desk</span>
               <ArrowUpRight className="w-3.5 h-3.5 ml-1" />

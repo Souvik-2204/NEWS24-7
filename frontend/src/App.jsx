@@ -30,9 +30,9 @@ export function App() {
     <Router>
       <AuthProvider>
         <NewsProvider>
-          <div className="min-h-screen bg-[#f8f6f0] text-[#1c1917] flex flex-col selection:bg-[#e8decd] selection:text-[#1c1917]">
+          <div className="min-h-screen bg-[#f7f8f3] text-[#152c21] flex flex-col selection:bg-[#d8e5c3] selection:text-[#152c21]">
             
-            {/* Masthead Header matching White & Warm Beige Editorial Theme */}
+            {/* Masthead Header */}
             <Header />
 
             {/* Category Pills Navigation */}

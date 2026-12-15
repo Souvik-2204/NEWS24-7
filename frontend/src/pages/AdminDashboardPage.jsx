@@ -10,18 +10,12 @@ import {
   Flame,
   Image as ImageIcon,
   CheckCircle,
-  XCircle,
   Edit,
   Trash2,
   Plus,
   Shield,
-  Eye,
-  Lock,
   Clock,
-  Sparkles,
   RefreshCw,
-  Search,
-  Filter,
   AlertTriangle
 } from 'lucide-react';
 import api from '../services/api';
@@ -30,7 +24,7 @@ export const AdminDashboardPage = () => {
   const { user, isEditorialStaff, isAdmin, isSuperAdmin } = useAuth();
   const navigate = useNavigate();
 
-  const [activeTab, setActiveTab] = useState('analytics'); // 'analytics' | 'articles' | 'editorial' | 'users' | 'breaking' | 'hero' | 'payments' | 'settings'
+  const [activeTab, setActiveTab] = useState('analytics');
   const [stats, setStats] = useState(null);
   const [articles, setArticles] = useState([]);
   const [usersList, setUsersList] = useState([]);
@@ -41,7 +35,6 @@ export const AdminDashboardPage = () => {
   const [logs, setLogs] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Article creation/editing modal state
   const [isArticleModalOpen, setIsArticleModalOpen] = useState(false);
   const [editingArticleId, setEditingArticleId] = useState(null);
   const [articleForm, setArticleForm] = useState({
@@ -58,13 +51,11 @@ export const AdminDashboardPage = () => {
     readTime: '6 min read'
   });
 
-  // Review modal state
   const [reviewModalOpen, setReviewModalOpen] = useState(false);
   const [reviewTargetArticle, setReviewTargetArticle] = useState(null);
   const [reviewComment, setReviewComment] = useState('');
   const [reviewError, setReviewError] = useState('');
 
-  // Breaking news form state
   const [newBreakingTitle, setNewBreakingTitle] = useState('');
   const [newBreakingCat, setNewBreakingCat] = useState('Markets');
 
@@ -110,7 +101,6 @@ export const AdminDashboardPage = () => {
     fetchDashboardData();
   }, [user]);
 
-  // Handle article submit (create or edit)
   const handleArticleSubmit = async (e) => {
     e.preventDefault();
     try {
@@ -155,12 +145,10 @@ export const AdminDashboardPage = () => {
     }
   };
 
-  // Review workflow action (approve or reject)
   const handleReviewAction = async (action) => {
     setReviewError('');
     if (!reviewTargetArticle) return;
 
-    // Authors cannot approve their own articles check
     if (reviewTargetArticle.author?.id === user.id) {
       setReviewError('Strict Policy Violation: You cannot approve or review your own article.');
       return;
@@ -180,7 +168,6 @@ export const AdminDashboardPage = () => {
     }
   };
 
-  // User role/tier update
   const handleUpdateUser = async (userId, role, tier) => {
     try {
       await api.put(`/admin/users/${userId}/role`, { role, tier });
@@ -190,7 +177,6 @@ export const AdminDashboardPage = () => {
     }
   };
 
-  // Add breaking news item
   const handleAddBreaking = async (e) => {
     e.preventDefault();
     if (!newBreakingTitle.trim()) return;
@@ -222,28 +208,26 @@ export const AdminDashboardPage = () => {
     }
   };
 
-  // Filter pending review articles
   const pendingArticles = articles.filter((a) => a.status === 'pending');
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       
       {/* Dashboard Top Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-[#ded5c2] gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-[#e1e6d8] gap-4">
         <div>
-          <div className="flex items-center space-x-2 text-xs font-mono text-[#946638] uppercase tracking-widest mb-1.5 font-bold">
-            <Shield className="w-4 h-4 text-[#946638]" />
+          <div className="flex items-center space-x-2 text-[11px] font-semibold text-[#4b612e] uppercase tracking-[0.16em] mb-1.5">
+            <Shield className="w-4 h-4 text-[#5c723b]" />
             <span>Editorial Intelligence & Governance Bureau</span>
           </div>
-          <h1 className="font-serif text-3xl font-bold text-[#1c1917]">
+          <h1 className="font-sans text-3xl font-medium tracking-[-0.03em] text-[#152c21]">
             NEWS 24*7 Admin Control Center
           </h1>
-          <p className="text-xs text-[#574f45] mt-1 font-normal">
-            Logged in as <strong className="text-[#1c1917]">{user?.name}</strong> ({user?.role}) • Verified Access
+          <p className="text-xs text-[#566355] mt-1 font-normal">
+            Logged in as <strong className="text-[#152c21]">{user?.name}</strong> ({user?.role}) • Verified Access
           </p>
         </div>
 
-        {/* Action Controls */}
         <div className="flex items-center space-x-2.5">
           <button
             onClick={() => {
@@ -263,15 +247,15 @@ export const AdminDashboardPage = () => {
               });
               setIsArticleModalOpen(true);
             }}
-            className="px-4 py-2 rounded-full bg-[#946638] hover:bg-[#7e552d] text-white font-bold text-xs uppercase tracking-wider flex items-center space-x-1.5 shadow-md transition-transform hover:scale-105"
+            className="px-4 py-2 rounded-full bg-[#152c21] hover:bg-[#224433] text-white font-semibold text-xs uppercase tracking-wider flex items-center space-x-1.5 shadow-md transition-transform hover:scale-105"
           >
-            <Plus className="w-4 h-4 text-white" />
+            <Plus className="w-4 h-4 text-[#c8dbab]" />
             <span>Create Article</span>
           </button>
 
           <button
             onClick={fetchDashboardData}
-            className="p-2 rounded-full bg-white border border-[#ded5c2] text-[#574f45] hover:text-[#1c1917] shadow-sm"
+            className="p-2 rounded-full bg-white border border-[#dce3d1] text-[#566355] hover:text-[#152c21] shadow-sm"
             title="Refresh Data"
           >
             <RefreshCw className="w-4 h-4" />
@@ -280,7 +264,7 @@ export const AdminDashboardPage = () => {
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex items-center space-x-2 overflow-x-auto no-scrollbar pb-1 border-b border-[#ded5c2]">
+      <div className="flex items-center space-x-2 overflow-x-auto no-scrollbar pb-2 border-b border-[#e1e6d8]">
         {[
           { id: 'analytics', label: 'Analytics', icon: BarChart3 },
           { id: 'editorial', label: `Review Queue (${pendingArticles.length})`, icon: Clock, alert: pendingArticles.length > 0 },
@@ -299,10 +283,10 @@ export const AdminDashboardPage = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
+              className={`flex items-center space-x-2 px-4 py-2 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
                 isActive
-                  ? 'bg-[#946638] text-white shadow-sm'
-                  : 'bg-white text-[#574f45] hover:text-[#1c1917] hover:bg-[#f2ece0] border border-[#ded5c2]'
+                  ? 'bg-[#152c21] text-white shadow-sm'
+                  : 'bg-white text-[#566355] hover:text-[#152c21] hover:bg-[#eef2e6] border border-[#dce3d1]'
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -318,48 +302,46 @@ export const AdminDashboardPage = () => {
       {/* TAB 1: Analytics Overview */}
       {activeTab === 'analytics' && stats && (
         <div className="space-y-8 animate-fade-in">
-          {/* Key Metrics Grid */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-5 rounded-2xl bg-white border border-[#ded5c2] shadow-sm">
-              <span className="text-[10px] font-bold text-[#786f63] uppercase tracking-widest block">Total Registered Users</span>
-              <span className="text-3xl font-black font-mono text-[#1c1917] mt-1 block">{stats.users?.total}</span>
-              <span className="text-xs text-[#946638] font-mono font-bold mt-1 block">{stats.users?.subscribers} Active Subscribers</span>
+            <div className="p-5 rounded-[1.5rem] bg-white border border-[#dce3d1] shadow-sm">
+              <span className="text-[10px] font-bold text-[#566355] uppercase tracking-widest block">Total Registered Users</span>
+              <span className="text-3xl font-bold font-mono text-[#152c21] mt-1 block">{stats.users?.total}</span>
+              <span className="text-xs text-[#4b612e] font-mono font-bold mt-1 block">{stats.users?.subscribers} Active Subscribers</span>
             </div>
-            <div className="p-5 rounded-2xl bg-white border border-[#ded5c2] shadow-sm">
-              <span className="text-[10px] font-bold text-[#786f63] uppercase tracking-widest block">Total Dispatches</span>
-              <span className="text-3xl font-black font-mono text-[#1c1917] mt-1 block">{stats.articles?.total}</span>
+            <div className="p-5 rounded-[1.5rem] bg-white border border-[#dce3d1] shadow-sm">
+              <span className="text-[10px] font-bold text-[#566355] uppercase tracking-widest block">Total Dispatches</span>
+              <span className="text-3xl font-bold font-mono text-[#152c21] mt-1 block">{stats.articles?.total}</span>
               <span className="text-xs text-emerald-700 font-mono font-bold mt-1 block">{stats.articles?.published} Published</span>
             </div>
-            <div className="p-5 rounded-2xl bg-white border border-[#ded5c2] shadow-sm">
-              <span className="text-[10px] font-bold text-[#786f63] uppercase tracking-widest block">Pending Editorial Review</span>
-              <span className="text-3xl font-black font-mono text-[#946638] mt-1 block">{stats.articles?.pending}</span>
-              <span className="text-xs text-[#786f63] font-mono mt-1 block">Awaiting approval</span>
+            <div className="p-5 rounded-[1.5rem] bg-white border border-[#dce3d1] shadow-sm">
+              <span className="text-[10px] font-bold text-[#566355] uppercase tracking-widest block">Pending Editorial Review</span>
+              <span className="text-3xl font-bold font-mono text-[#4b612e] mt-1 block">{stats.articles?.pending}</span>
+              <span className="text-xs text-[#566355] font-mono mt-1 block">Awaiting approval</span>
             </div>
-            <div className="p-5 rounded-2xl bg-white border border-[#ded5c2] shadow-sm">
-              <span className="text-[10px] font-bold text-[#786f63] uppercase tracking-widest block">Simulated Revenue (INR)</span>
-              <span className="text-3xl font-black font-mono text-[#1c1917] mt-1 block">₹{stats.financials?.totalRevenue?.toLocaleString()}</span>
+            <div className="p-5 rounded-[1.5rem] bg-white border border-[#dce3d1] shadow-sm">
+              <span className="text-[10px] font-bold text-[#566355] uppercase tracking-widest block">Simulated Revenue (INR)</span>
+              <span className="text-3xl font-bold font-mono text-[#152c21] mt-1 block">₹{stats.financials?.totalRevenue?.toLocaleString()}</span>
               <span className="text-xs text-emerald-700 font-mono font-bold mt-1 block">{stats.financials?.successfulTransactions} Successful TXs</span>
             </div>
           </div>
 
-          {/* Activity Logs & Quick Review Box */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-8 bg-white rounded-3xl p-6 border border-[#ded5c2] shadow-sm">
-              <h3 className="font-serif text-lg font-bold text-[#1c1917] mb-4">
+            <div className="lg:col-span-8 bg-white rounded-[1.75rem] p-6 border border-[#dce3d1] shadow-sm">
+              <h3 className="font-sans text-lg font-semibold text-[#152c21] mb-4">
                 Recent Institutional Activity Audit
               </h3>
               <div className="space-y-2.5">
                 {stats.recentLogs?.map((log) => (
-                  <div key={log.id} className="p-3 rounded-xl bg-[#faf7f2] border border-[#ded5c2] flex items-center justify-between text-xs">
+                  <div key={log.id} className="p-3 rounded-xl bg-[#f7f8f3] border border-[#e4ead8] flex items-center justify-between text-xs">
                     <div>
-                      <span className="font-bold text-[#946638] font-mono text-[11px] uppercase mr-2">
+                      <span className="font-bold text-[#4b612e] font-mono text-[11px] uppercase mr-2">
                         [{log.action}]
                       </span>
-                      <span className="text-[#423b32] font-mono">
+                      <span className="text-[#35483a] font-mono">
                         {log.details?.title || log.details?.email || JSON.stringify(log.details)}
                       </span>
                     </div>
-                    <span className="text-[10px] text-[#786f63] font-mono">
+                    <span className="text-[10px] text-[#566355] font-mono">
                       {new Date(log.timestamp).toLocaleTimeString()}
                     </span>
                   </div>
@@ -367,14 +349,14 @@ export const AdminDashboardPage = () => {
               </div>
             </div>
 
-            <div className="lg:col-span-4 bg-white rounded-3xl p-6 border border-[#ded5c2] shadow-sm space-y-4">
-              <h3 className="font-serif text-lg font-bold text-[#1c1917]">Editorial Protocol Note</h3>
-              <p className="text-xs text-[#574f45] leading-relaxed">
+            <div className="lg:col-span-4 avela-olive-card rounded-[1.75rem] p-6 text-white space-y-4">
+              <h3 className="font-sans text-lg font-semibold text-white">Editorial Protocol Note</h3>
+              <p className="text-xs text-[#e6eed8] leading-relaxed">
                 Articles authored by Journalists automatically route to the Review Queue. Authors cannot approve their own submissions. Section Editors and Chief Editors retain full sign-off authority.
               </p>
               <button
                 onClick={() => setActiveTab('editorial')}
-                className="w-full py-2.5 rounded-full bg-[#946638] hover:bg-[#7e552d] text-white font-bold text-xs uppercase tracking-wider shadow-sm"
+                className="w-full py-2.5 rounded-full bg-white hover:bg-[#eef2e6] text-[#152c21] font-semibold text-xs uppercase tracking-wider shadow-sm"
               >
                 Inspect Review Queue
               </button>
@@ -386,38 +368,38 @@ export const AdminDashboardPage = () => {
       {/* TAB 2: Editorial Review Queue */}
       {activeTab === 'editorial' && (
         <div className="space-y-6 animate-fade-in">
-          <div className="flex items-center justify-between pb-4 border-b border-[#ded5c2]">
+          <div className="flex items-center justify-between pb-4 border-b border-[#e1e6d8]">
             <div>
-              <h3 className="font-serif text-xl font-bold text-[#1c1917]">Editorial Review Queue</h3>
-              <p className="text-xs text-[#574f45]">Articles pending sign-off before publication.</p>
+              <h3 className="font-sans text-xl font-semibold text-[#152c21]">Editorial Review Queue</h3>
+              <p className="text-xs text-[#566355]">Articles pending sign-off before publication.</p>
             </div>
-            <span className="text-xs px-3 py-1 rounded-full bg-[#f2ece0] text-[#784f27] font-bold font-mono border border-[#d3c4b0]">
+            <span className="text-xs px-3 py-1 rounded-full bg-[#eef2e6] text-[#4b612e] font-bold font-mono border border-[#dce3d1]">
               {pendingArticles.length} Pending
             </span>
           </div>
 
           {pendingArticles.length === 0 ? (
-            <div className="py-20 text-center text-[#574f45] bg-white rounded-3xl border border-[#ded5c2] shadow-sm">
+            <div className="py-20 text-center text-[#566355] bg-white rounded-[1.75rem] border border-[#dce3d1] shadow-sm">
               <CheckCircle className="w-10 h-10 text-emerald-600 mx-auto mb-2" />
-              <p className="font-serif text-lg font-bold text-[#1c1917]">The Editorial Queue is pristine.</p>
-              <p className="text-xs text-[#786f63]">All submitted journalist dispatches have been evaluated.</p>
+              <p className="font-sans text-lg font-semibold text-[#152c21]">The Editorial Queue is pristine.</p>
+              <p className="text-xs text-[#566355]">All submitted journalist dispatches have been evaluated.</p>
             </div>
           ) : (
             <div className="space-y-4">
               {pendingArticles.map((art) => (
                 <div
                   key={art.id}
-                  className="p-6 rounded-2xl bg-white border border-[#ded5c2] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4"
+                  className="p-6 rounded-[1.5rem] bg-white border border-[#dce3d1] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4"
                 >
                   <div className="space-y-1 max-w-2xl">
                     <div className="flex items-center space-x-2 text-xs">
-                      <span className="px-2 py-0.5 rounded-full bg-[#946638] text-white font-bold uppercase text-[9px]">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#152c21] text-white font-bold uppercase text-[9px]">
                         {art.category}
                       </span>
-                      <span className="text-[#786f63] font-mono">By {art.author?.name} ({art.author?.role})</span>
+                      <span className="text-[#566355] font-mono">By {art.author?.name} ({art.author?.role})</span>
                     </div>
-                    <h4 className="font-serif text-base font-bold text-[#1c1917] leading-snug">{art.title}</h4>
-                    <p className="text-xs text-[#574f45] line-clamp-2">{art.summary}</p>
+                    <h4 className="font-sans text-base font-semibold text-[#152c21] leading-snug">{art.title}</h4>
+                    <p className="text-xs text-[#566355] line-clamp-2">{art.summary}</p>
                   </div>
 
                   <div className="flex items-center space-x-2 shrink-0">
@@ -428,7 +410,7 @@ export const AdminDashboardPage = () => {
                         setReviewError('');
                         setReviewModalOpen(true);
                       }}
-                      className="px-4 py-2 rounded-full bg-[#946638] hover:bg-[#7e552d] text-white font-bold text-xs uppercase tracking-wider shadow-md"
+                      className="px-4 py-2 rounded-full bg-[#152c21] hover:bg-[#224433] text-white font-semibold text-xs uppercase tracking-wider shadow-md"
                     >
                       Review & Approve / Reject
                     </button>
@@ -443,18 +425,18 @@ export const AdminDashboardPage = () => {
       {/* TAB 3: All Articles Manager */}
       {activeTab === 'articles' && (
         <div className="space-y-6 animate-fade-in">
-          <div className="flex items-center justify-between pb-4 border-b border-[#ded5c2]">
+          <div className="flex items-center justify-between pb-4 border-b border-[#e1e6d8]">
             <div>
-              <h3 className="font-serif text-xl font-bold text-[#1c1917]">Article Archive Management</h3>
-              <p className="text-xs text-[#574f45]">Published, drafts, and pending editorial dispatches.</p>
+              <h3 className="font-sans text-xl font-semibold text-[#152c21]">Article Archive Management</h3>
+              <p className="text-xs text-[#566355]">Published, drafts, and pending editorial dispatches.</p>
             </div>
-            <span className="text-xs text-[#786f63] font-mono">{articles.length} Total Articles</span>
+            <span className="text-xs text-[#566355] font-mono">{articles.length} Total Articles</span>
           </div>
 
-          <div className="overflow-x-auto bg-white rounded-3xl border border-[#ded5c2] shadow-sm p-4">
+          <div className="overflow-x-auto bg-white rounded-[1.75rem] border border-[#dce3d1] shadow-sm p-4">
             <table className="w-full text-left text-xs font-mono">
               <thead>
-                <tr className="border-b border-[#ded5c2] text-[#786f63]">
+                <tr className="border-b border-[#e9eee0] text-[#566355]">
                   <th className="pb-3">Title & Category</th>
                   <th className="pb-3">Author</th>
                   <th className="pb-3">Access Tier</th>
@@ -463,35 +445,35 @@ export const AdminDashboardPage = () => {
                   <th className="pb-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#ded5c2]/60">
+              <tbody className="divide-y divide-[#e9eee0]">
                 {articles.map((art) => (
-                  <tr key={art.id} className="hover:bg-[#faf7f2] transition-colors">
+                  <tr key={art.id} className="hover:bg-[#f7f8f3] transition-colors">
                     <td className="py-3 max-w-xs font-sans">
-                      <Link to={`/article/${art.slug || art.id}`} className="font-bold text-[#1c1917] hover:text-[#946638] line-clamp-1">
+                      <Link to={`/article/${art.slug || art.id}`} className="font-semibold text-[#152c21] hover:text-[#4b612e] line-clamp-1">
                         {art.title}
                       </Link>
-                      <span className="text-[10px] text-[#946638] font-mono uppercase font-bold">{art.category}</span>
+                      <span className="text-[10px] text-[#4b612e] font-mono uppercase font-bold">{art.category}</span>
                     </td>
-                    <td className="py-3 text-[#574f45]">{art.author?.name || 'Wire'}</td>
-                    <td className="py-3 capitalize text-[#946638] font-bold">{art.accessLevel || 'free'}</td>
+                    <td className="py-3 text-[#566355]">{art.author?.name || 'Wire'}</td>
+                    <td className="py-3 capitalize text-[#4b612e] font-bold">{art.accessLevel || 'free'}</td>
                     <td className="py-3">
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                           art.status === 'published'
                             ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                             : art.status === 'pending'
-                            ? 'bg-[#f2ece0] text-[#784f27] border border-[#d3c4b0]'
+                            ? 'bg-[#eef2e6] text-[#4b612e] border border-[#dce3d1]'
                             : 'bg-gray-100 text-gray-700'
                         }`}
                       >
                         {art.status}
                       </span>
                     </td>
-                    <td className="py-3 text-[#786f63]">{art.views?.toLocaleString() || 0}</td>
+                    <td className="py-3 text-[#566355]">{art.views?.toLocaleString() || 0}</td>
                     <td className="py-3 text-right space-x-2">
                       <button
                         onClick={() => openEditArticle(art)}
-                        className="p-1.5 rounded-lg bg-[#f2ece0] hover:bg-[#eae2d2] text-[#1c1917]"
+                        className="p-1.5 rounded-lg bg-[#eef2e6] hover:bg-[#dce6cb] text-[#152c21]"
                         title="Edit Article"
                       >
                         <Edit className="w-3.5 h-3.5" />
@@ -515,8 +497,8 @@ export const AdminDashboardPage = () => {
       {/* TAB 4: Breaking Ticker Manager */}
       {activeTab === 'breaking' && (
         <div className="space-y-6 animate-fade-in max-w-4xl">
-          <div className="p-6 rounded-3xl bg-white border border-[#ded5c2] shadow-sm space-y-4">
-            <h3 className="font-serif text-lg font-bold text-[#1c1917]">Add Breaking News Ticker Item</h3>
+          <div className="p-6 rounded-[1.75rem] bg-white border border-[#dce3d1] shadow-sm space-y-4">
+            <h3 className="font-sans text-lg font-semibold text-[#152c21]">Add Breaking News Ticker Item</h3>
             <form onSubmit={handleAddBreaking} className="flex flex-col sm:flex-row gap-3">
               <input
                 type="text"
@@ -524,12 +506,12 @@ export const AdminDashboardPage = () => {
                 value={newBreakingTitle}
                 onChange={(e) => setNewBreakingTitle(e.target.value)}
                 placeholder="Enter urgent headline text..."
-                className="flex-1 bg-[#faf7f2] border border-[#ded5c2] text-xs text-[#1c1917] rounded-xl px-4 py-3 outline-none focus:border-[#946638]"
+                className="flex-1 bg-[#f7f8f3] border border-[#dce3d1] text-xs text-[#152c21] rounded-xl px-4 py-3 outline-none focus:border-[#5c723b]"
               />
               <select
                 value={newBreakingCat}
                 onChange={(e) => setNewBreakingCat(e.target.value)}
-                className="bg-[#faf7f2] border border-[#ded5c2] text-xs text-[#1c1917] rounded-xl px-4 py-3 outline-none"
+                className="bg-[#f7f8f3] border border-[#dce3d1] text-xs text-[#152c21] rounded-xl px-4 py-3 outline-none"
               >
                 <option value="Markets">Markets</option>
                 <option value="World">World</option>
@@ -538,7 +520,7 @@ export const AdminDashboardPage = () => {
               </select>
               <button
                 type="submit"
-                className="px-5 py-3 rounded-full bg-[#946638] hover:bg-[#7e552d] text-white font-bold text-xs uppercase tracking-wider shadow-sm"
+                className="px-5 py-3 rounded-full bg-[#152c21] hover:bg-[#224433] text-white font-semibold text-xs uppercase tracking-wider shadow-sm"
               >
                 Publish to Ticker
               </button>
@@ -547,10 +529,10 @@ export const AdminDashboardPage = () => {
 
           <div className="space-y-3">
             {breakingNews.map((b) => (
-              <div key={b.id} className="p-4 rounded-2xl bg-white border border-[#ded5c2] shadow-sm flex items-center justify-between text-xs">
+              <div key={b.id} className="p-4 rounded-2xl bg-white border border-[#dce3d1] shadow-sm flex items-center justify-between text-xs">
                 <div>
-                  <span className="text-[10px] font-bold text-[#946638] uppercase mr-2">[{b.category}]</span>
-                  <span className="text-[#1c1917] font-serif font-medium">{b.title}</span>
+                  <span className="text-[10px] font-bold text-[#4b612e] uppercase mr-2">[{b.category}]</span>
+                  <span className="text-[#152c21] font-sans font-medium">{b.title}</span>
                 </div>
                 <button
                   onClick={() => handleDeleteBreaking(b.id)}
@@ -567,25 +549,25 @@ export const AdminDashboardPage = () => {
       {/* TAB 5: Hero Carousel Manager */}
       {activeTab === 'hero' && (
         <div className="space-y-6 animate-fade-in max-w-4xl">
-          <div className="pb-4 border-b border-[#ded5c2]">
-            <h3 className="font-serif text-xl font-bold text-[#1c1917]">Homepage Dynamic Hero Backgrounds</h3>
-            <p className="text-xs text-[#574f45]">Controls the cinematic 30-60 second crossfade hero carousel.</p>
+          <div className="pb-4 border-b border-[#e1e6d8]">
+            <h3 className="font-sans text-xl font-semibold text-[#152c21]">Homepage Dynamic Hero Backgrounds</h3>
+            <p className="text-xs text-[#566355]">Controls the 30-60 second crossfade hero carousel.</p>
           </div>
 
           <div className="space-y-4">
             {heroSlides.map((slide, idx) => (
-              <div key={slide.id} className="p-6 rounded-3xl bg-white border border-[#ded5c2] shadow-sm flex flex-col md:flex-row gap-6">
-                <div className="w-full md:w-48 h-32 rounded-2xl overflow-hidden shrink-0 bg-[#ede5d6]">
+              <div key={slide.id} className="p-6 rounded-[1.75rem] bg-white border border-[#dce3d1] shadow-sm flex flex-col md:flex-row gap-6">
+                <div className="w-full md:w-48 h-32 rounded-2xl overflow-hidden shrink-0 bg-[#eef2e6]">
                   <img src={slide.imageUrl} alt={slide.title} className="w-full h-full object-cover" />
                 </div>
                 <div className="space-y-2 flex-1">
-                  <span className="text-xs font-bold text-[#946638] uppercase tracking-widest">
+                  <span className="text-xs font-bold text-[#4b612e] uppercase tracking-widest">
                     Slide #{idx + 1} • {slide.category}
                   </span>
-                  <h4 className="font-serif text-base font-bold text-[#1c1917] leading-snug">{slide.title}</h4>
-                  <p className="text-xs text-[#574f45]">{slide.subtitle}</p>
-                  <p className="text-[11px] text-[#786f63] font-mono">
-                    Accent Word Highlight: <span className="text-[#946638] font-bold">"{slide.accentWord}"</span> • Author: {slide.author}
+                  <h4 className="font-sans text-base font-semibold text-[#152c21] leading-snug">{slide.title}</h4>
+                  <p className="text-xs text-[#566355]">{slide.subtitle}</p>
+                  <p className="text-[11px] text-[#566355] font-mono">
+                    Accent Word Highlight: <span className="text-[#4b612e] font-bold">"{slide.accentWord}"</span> • Author: {slide.author}
                   </p>
                 </div>
               </div>
@@ -594,18 +576,18 @@ export const AdminDashboardPage = () => {
         </div>
       )}
 
-      {/* TAB 6: Users & Roles (Super Admin) */}
+      {/* TAB 6: Users & Roles */}
       {activeTab === 'users' && isAdmin && (
         <div className="space-y-6 animate-fade-in">
-          <div className="pb-4 border-b border-[#ded5c2] flex items-center justify-between">
-            <h3 className="font-serif text-xl font-bold text-[#1c1917]">User Accounts & Role Permissions</h3>
-            <span className="text-xs text-[#786f63] font-mono">{usersList.length} Accounts Registered</span>
+          <div className="pb-4 border-b border-[#e1e6d8] flex items-center justify-between">
+            <h3 className="font-sans text-xl font-semibold text-[#152c21]">User Accounts & Role Permissions</h3>
+            <span className="text-xs text-[#566355] font-mono">{usersList.length} Accounts Registered</span>
           </div>
 
-          <div className="overflow-x-auto bg-white rounded-3xl border border-[#ded5c2] shadow-sm p-4">
+          <div className="overflow-x-auto bg-white rounded-[1.75rem] border border-[#dce3d1] shadow-sm p-4">
             <table className="w-full text-left text-xs font-mono">
               <thead>
-                <tr className="border-b border-[#ded5c2] text-[#786f63]">
+                <tr className="border-b border-[#e9eee0] text-[#566355]">
                   <th className="pb-3">User</th>
                   <th className="pb-3">Email</th>
                   <th className="pb-3">Role</th>
@@ -613,22 +595,22 @@ export const AdminDashboardPage = () => {
                   <th className="pb-3 text-right">Change Role</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#ded5c2]/60">
+              <tbody className="divide-y divide-[#e9eee0]">
                 {usersList.map((u) => (
-                  <tr key={u.id} className="hover:bg-[#faf7f2] transition-colors">
-                    <td className="py-3 font-sans font-bold text-[#1c1917] flex items-center space-x-2">
+                  <tr key={u.id} className="hover:bg-[#f7f8f3] transition-colors">
+                    <td className="py-3 font-sans font-semibold text-[#152c21] flex items-center space-x-2">
                       <img src={u.avatar} alt={u.name} className="w-6 h-6 rounded-full" />
                       <span>{u.name}</span>
                     </td>
-                    <td className="py-3 text-[#574f45]">{u.email}</td>
-                    <td className="py-3 text-[#946638] font-bold">{u.role}</td>
+                    <td className="py-3 text-[#566355]">{u.email}</td>
+                    <td className="py-3 text-[#4b612e] font-bold">{u.role}</td>
                     <td className="py-3 capitalize text-emerald-700 font-bold">{u.tier || 'Free'}</td>
                     <td className="py-3 text-right">
                       {isSuperAdmin && (
                         <select
                           value={u.role}
                           onChange={(e) => handleUpdateUser(u.id, e.target.value, u.tier)}
-                          className="bg-[#faf7f2] border border-[#ded5c2] text-[#1c1917] text-xs rounded-lg px-2 py-1 outline-none"
+                          className="bg-[#f7f8f3] border border-[#dce3d1] text-[#152c21] text-xs rounded-lg px-2 py-1 outline-none"
                         >
                           <option value="Super Admin">Super Admin</option>
                           <option value="Chief Editor">Chief Editor</option>
@@ -647,21 +629,21 @@ export const AdminDashboardPage = () => {
         </div>
       )}
 
-      {/* TAB 7: Payment Audit & Sandbox Invoices */}
+      {/* TAB 7: Payment Audit */}
       {activeTab === 'payments' && isAdmin && (
         <div className="space-y-6 animate-fade-in">
-          <div className="pb-4 border-b border-[#ded5c2] flex items-center justify-between">
-            <h3 className="font-serif text-xl font-bold text-[#1c1917]">Simulated Payment Transactions Audit</h3>
-            <span className="text-xs text-[#786f63] font-mono">{payments.length} Transactions Recorded</span>
+          <div className="pb-4 border-b border-[#e1e6d8] flex items-center justify-between">
+            <h3 className="font-sans text-xl font-semibold text-[#152c21]">Simulated Payment Transactions Audit</h3>
+            <span className="text-xs text-[#566355] font-mono">{payments.length} Transactions Recorded</span>
           </div>
 
           <div className="space-y-3">
             {payments.map((tx) => (
-              <div key={tx.id} className="p-4 rounded-2xl bg-white border border-[#ded5c2] shadow-sm flex items-center justify-between text-xs">
+              <div key={tx.id} className="p-4 rounded-2xl bg-white border border-[#dce3d1] shadow-sm flex items-center justify-between text-xs">
                 <div>
                   <div className="flex items-center space-x-2">
-                    <span className="font-bold text-[#1c1917]">{tx.userName}</span>
-                    <span className="text-[#786f63] font-mono">({tx.userEmail})</span>
+                    <span className="font-bold text-[#152c21]">{tx.userName}</span>
+                    <span className="text-[#566355] font-mono">({tx.userEmail})</span>
                     <span
                       className={`text-[9px] px-2 py-0.5 rounded-full font-bold uppercase ${
                         tx.status === 'success' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200'
@@ -670,13 +652,13 @@ export const AdminDashboardPage = () => {
                       {tx.status}
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#786f63] font-mono mt-1">
+                  <p className="text-[11px] text-[#566355] font-mono mt-1">
                     Invoice: {tx.invoiceNumber || tx.id} • Method: {tx.paymentMethod} • Tier: {tx.planId?.toUpperCase()}
                   </p>
                 </div>
                 <div className="text-right font-mono">
-                  <span className="text-base font-bold text-[#1c1917] block">₹{tx.amount}</span>
-                  <span className="text-[10px] text-[#786f63]">{new Date(tx.timestamp).toLocaleString()}</span>
+                  <span className="text-base font-bold text-[#152c21] block">₹{tx.amount}</span>
+                  <span className="text-[10px] text-[#566355]">{new Date(tx.timestamp).toLocaleString()}</span>
                 </div>
               </div>
             ))}
@@ -684,26 +666,26 @@ export const AdminDashboardPage = () => {
         </div>
       )}
 
-      {/* TAB 8: Settings & Audit Logs */}
+      {/* TAB 8: Settings */}
       {activeTab === 'settings' && isAdmin && settings && (
         <div className="space-y-6 animate-fade-in max-w-3xl">
-          <div className="p-6 rounded-3xl bg-white border border-[#ded5c2] shadow-sm space-y-4">
-            <h3 className="font-serif text-xl font-bold text-[#1c1917]">Platform Settings</h3>
+          <div className="p-6 rounded-[1.75rem] bg-white border border-[#dce3d1] shadow-sm space-y-4">
+            <h3 className="font-sans text-xl font-semibold text-[#152c21]">Platform Settings</h3>
             <div className="space-y-3 text-xs">
               <div>
-                <label className="text-[#574f45] font-bold block mb-1">Site Title</label>
+                <label className="text-[#35483a] font-bold block mb-1">Site Title</label>
                 <input
                   type="text"
                   defaultValue={settings.siteName}
-                  className="w-full bg-[#faf7f2] border border-[#ded5c2] rounded-xl px-4 py-2.5 text-[#1c1917]"
+                  className="w-full bg-[#f7f8f3] border border-[#dce3d1] rounded-xl px-4 py-2.5 text-[#152c21]"
                 />
               </div>
               <div>
-                <label className="text-[#574f45] font-bold block mb-1">Hero Auto-Rotation Interval (Seconds)</label>
+                <label className="text-[#35483a] font-bold block mb-1">Hero Auto-Rotation Interval (Seconds)</label>
                 <input
                   type="number"
                   defaultValue={settings.heroRotationIntervalSeconds || 30}
-                  className="w-full bg-[#faf7f2] border border-[#ded5c2] rounded-xl px-4 py-2.5 text-[#1c1917] font-mono"
+                  className="w-full bg-[#f7f8f3] border border-[#dce3d1] rounded-xl px-4 py-2.5 text-[#152c21] font-mono"
                 />
               </div>
             </div>
@@ -713,54 +695,54 @@ export const AdminDashboardPage = () => {
 
       {/* Article Create / Edit Modal */}
       {isArticleModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="w-full max-w-2xl bg-white border border-[#ded5c2] rounded-3xl shadow-2xl p-6 overflow-y-auto max-h-[90vh] text-xs space-y-4 text-[#1c1917]">
-            <h3 className="font-serif text-xl font-bold text-[#1c1917]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#152c21]/45 backdrop-blur-sm">
+          <div className="w-full max-w-2xl bg-white border border-[#dce3d1] rounded-[1.75rem] shadow-2xl p-6 overflow-y-auto max-h-[90vh] text-xs space-y-4 text-[#152c21]">
+            <h3 className="font-sans text-xl font-semibold text-[#152c21]">
               {editingArticleId ? 'Edit Article' : 'Draft New Editorial Article'}
             </h3>
 
             <form onSubmit={handleArticleSubmit} className="space-y-4">
               <div>
-                <label className="block text-[#1c1917] font-bold mb-1">Headline</label>
+                <label className="block text-[#152c21] font-bold mb-1">Headline</label>
                 <input
                   type="text"
                   required
                   value={articleForm.title}
                   onChange={(e) => setArticleForm({ ...articleForm, title: e.target.value })}
                   placeholder="Enter headline..."
-                  className="w-full bg-[#faf7f2] border border-[#ded5c2] text-[#1c1917] rounded-xl px-4 py-2.5 outline-none focus:border-[#946638] text-sm font-semibold"
+                  className="w-full bg-[#f7f8f3] border border-[#dce3d1] text-[#152c21] rounded-xl px-4 py-2.5 outline-none focus:border-[#5c723b] text-sm font-semibold"
                 />
               </div>
 
               <div>
-                <label className="block text-[#1c1917] font-bold mb-1">Summary / Lead Paragraph</label>
+                <label className="block text-[#152c21] font-bold mb-1">Summary / Lead Paragraph</label>
                 <textarea
                   rows={2}
                   required
                   value={articleForm.summary}
                   onChange={(e) => setArticleForm({ ...articleForm, summary: e.target.value })}
-                  className="w-full bg-[#faf7f2] border border-[#ded5c2] text-[#1c1917] rounded-xl p-3 outline-none focus:border-[#946638]"
+                  className="w-full bg-[#f7f8f3] border border-[#dce3d1] text-[#152c21] rounded-xl p-3 outline-none focus:border-[#5c723b]"
                 />
               </div>
 
               <div>
-                <label className="block text-[#1c1917] font-bold mb-1">Full HTML Article Content</label>
+                <label className="block text-[#152c21] font-bold mb-1">Full HTML Article Content</label>
                 <textarea
                   rows={6}
                   required
                   value={articleForm.content}
                   onChange={(e) => setArticleForm({ ...articleForm, content: e.target.value })}
-                  className="w-full bg-[#faf7f2] border border-[#ded5c2] text-[#1c1917] rounded-xl p-3 font-mono text-xs outline-none focus:border-[#946638]"
+                  className="w-full bg-[#f7f8f3] border border-[#dce3d1] text-[#152c21] rounded-xl p-3 font-mono text-xs outline-none focus:border-[#5c723b]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[#1c1917] font-bold mb-1">Category Desk</label>
+                  <label className="block text-[#152c21] font-bold mb-1">Category Desk</label>
                   <select
                     value={articleForm.category}
                     onChange={(e) => setArticleForm({ ...articleForm, category: e.target.value })}
-                    className="w-full bg-[#faf7f2] border border-[#ded5c2] text-[#1c1917] rounded-xl px-3 py-2.5 outline-none"
+                    className="w-full bg-[#f7f8f3] border border-[#dce3d1] text-[#152c21] rounded-xl px-3 py-2.5 outline-none"
                   >
                     <option value="world">World</option>
                     <option value="india">India</option>
@@ -776,11 +758,11 @@ export const AdminDashboardPage = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[#1c1917] font-bold mb-1">Membership Access Tier</label>
+                  <label className="block text-[#152c21] font-bold mb-1">Membership Access Tier</label>
                   <select
                     value={articleForm.accessLevel}
                     onChange={(e) => setArticleForm({ ...articleForm, accessLevel: e.target.value })}
-                    className="w-full bg-[#faf7f2] border border-[#ded5c2] text-[#1c1917] rounded-xl px-3 py-2.5 outline-none"
+                    className="w-full bg-[#f7f8f3] border border-[#dce3d1] text-[#152c21] rounded-xl px-3 py-2.5 outline-none"
                   >
                     <option value="free">Free (Public Readers)</option>
                     <option value="bronze">Bronze Required</option>
@@ -791,48 +773,48 @@ export const AdminDashboardPage = () => {
               </div>
 
               <div>
-                <label className="block text-[#1c1917] font-bold mb-1">Hero Image URL</label>
+                <label className="block text-[#152c21] font-bold mb-1">Hero Image URL</label>
                 <input
                   type="text"
                   value={articleForm.imageUrl}
                   onChange={(e) => setArticleForm({ ...articleForm, imageUrl: e.target.value })}
                   placeholder="https://images.unsplash.com/..."
-                  className="w-full bg-[#faf7f2] border border-[#ded5c2] text-[#1c1917] rounded-xl px-4 py-2.5 outline-none"
+                  className="w-full bg-[#f7f8f3] border border-[#dce3d1] text-[#152c21] rounded-xl px-4 py-2.5 outline-none"
                 />
               </div>
 
               <div className="flex items-center space-x-4 pt-2">
-                <label className="flex items-center space-x-2 text-[#1c1917] font-medium cursor-pointer">
+                <label className="flex items-center space-x-2 text-[#152c21] font-medium cursor-pointer">
                   <input
                     type="checkbox"
                     checked={articleForm.isFeatured}
                     onChange={(e) => setArticleForm({ ...articleForm, isFeatured: e.target.checked })}
-                    className="rounded bg-[#faf7f2] border-[#ded5c2] text-[#946638]"
+                    className="rounded bg-[#f7f8f3] border-[#dce3d1] text-[#4b612e]"
                   />
                   <span>Featured on Front Page</span>
                 </label>
-                <label className="flex items-center space-x-2 text-[#1c1917] font-medium cursor-pointer">
+                <label className="flex items-center space-x-2 text-[#152c21] font-medium cursor-pointer">
                   <input
                     type="checkbox"
                     checked={articleForm.isBreaking}
                     onChange={(e) => setArticleForm({ ...articleForm, isBreaking: e.target.checked })}
-                    className="rounded bg-[#faf7f2] border-[#ded5c2] text-[#946638]"
+                    className="rounded bg-[#f7f8f3] border-[#dce3d1] text-[#4b612e]"
                   />
                   <span>Breaking Flag</span>
                 </label>
               </div>
 
-              <div className="flex justify-end space-x-3 pt-4 border-t border-[#ded5c2]">
+              <div className="flex justify-end space-x-3 pt-4 border-t border-[#e9eee0]">
                 <button
                   type="button"
                   onClick={() => setIsArticleModalOpen(false)}
-                  className="px-5 py-2.5 rounded-full bg-[#f2ece0] text-[#1c1917] font-bold hover:bg-[#eae2d2]"
+                  className="px-5 py-2.5 rounded-full bg-[#eef2e6] text-[#152c21] font-semibold hover:bg-[#dce6cb]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-full bg-[#946638] hover:bg-[#7e552d] text-white font-bold uppercase tracking-wider shadow-md"
+                  className="px-6 py-2.5 rounded-full bg-[#152c21] hover:bg-[#224433] text-white font-semibold uppercase tracking-wider shadow-md"
                 >
                   {user?.role === 'Author/Journalist' ? 'Submit for Review' : 'Save & Publish'}
                 </button>
@@ -844,11 +826,11 @@ export const AdminDashboardPage = () => {
 
       {/* Review Workflow Modal */}
       {reviewModalOpen && reviewTargetArticle && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="w-full max-w-lg bg-white border border-[#ded5c2] rounded-3xl shadow-2xl p-6 text-xs space-y-4 text-[#1c1917]">
-            <h3 className="font-serif text-lg font-bold text-[#1c1917]">Editorial Review & Sign-Off</h3>
-            <p className="text-[#423b32] font-serif text-base font-bold">{reviewTargetArticle.title}</p>
-            <p className="text-[#786f63] font-mono">Authored by: {reviewTargetArticle.author?.name} ({reviewTargetArticle.author?.role})</p>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#152c21]/45 backdrop-blur-sm">
+          <div className="w-full max-w-lg bg-white border border-[#dce3d1] rounded-[1.75rem] shadow-2xl p-6 text-xs space-y-4 text-[#152c21]">
+            <h3 className="font-sans text-lg font-semibold text-[#152c21]">Editorial Review & Sign-Off</h3>
+            <p className="text-[#35483a] font-sans text-base font-bold">{reviewTargetArticle.title}</p>
+            <p className="text-[#566355] font-mono">Authored by: {reviewTargetArticle.author?.name} ({reviewTargetArticle.author?.role})</p>
 
             {reviewError && (
               <div className="p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs flex items-center space-x-2">
@@ -858,21 +840,21 @@ export const AdminDashboardPage = () => {
             )}
 
             <div>
-              <label className="block text-[#1c1917] font-bold mb-1">Review Comments / Reason</label>
+              <label className="block text-[#152c21] font-bold mb-1">Review Comments / Reason</label>
               <textarea
                 rows={3}
                 value={reviewComment}
                 onChange={(e) => setReviewComment(e.target.value)}
                 placeholder="Editorial notes, citations verified, or revisions required..."
-                className="w-full bg-[#faf7f2] border border-[#ded5c2] text-[#1c1917] rounded-xl p-3 outline-none focus:border-[#946638]"
+                className="w-full bg-[#f7f8f3] border border-[#dce3d1] text-[#152c21] rounded-xl p-3 outline-none focus:border-[#5c723b]"
               />
             </div>
 
-            <div className="flex justify-between items-center pt-4 border-t border-[#ded5c2]">
+            <div className="flex justify-between items-center pt-4 border-t border-[#e9eee0]">
               <button
                 type="button"
                 onClick={() => setReviewModalOpen(false)}
-                className="px-4 py-2 rounded-full bg-[#f2ece0] text-[#1c1917] font-medium"
+                className="px-4 py-2 rounded-full bg-[#eef2e6] text-[#152c21] font-medium"
               >
                 Cancel
               </button>
@@ -887,7 +869,7 @@ export const AdminDashboardPage = () => {
                 <button
                   type="button"
                   onClick={() => handleReviewAction('publish')}
-                  className="px-5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold uppercase tracking-wider shadow-sm"
+                  className="px-5 py-2 rounded-full bg-[#152c21] hover:bg-[#224433] text-white font-semibold uppercase tracking-wider shadow-sm"
                 >
                   Approve & Publish Live
                 </button>

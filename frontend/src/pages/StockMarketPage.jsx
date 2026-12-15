@@ -5,17 +5,13 @@ import {
   XAxis,
   YAxis,
   Tooltip,
-  ResponsiveContainer,
-  BarChart,
-  Bar
+  ResponsiveContainer
 } from 'recharts';
-import { TrendingUp, TrendingDown, ArrowUpRight, DollarSign, Activity, Globe, ShieldCheck } from 'lucide-react';
+import { TrendingUp, TrendingDown, Activity } from 'lucide-react';
 import { useNews } from '../context/NewsContext';
-import { Link } from 'react-router-dom';
 
 export const StockMarketPage = () => {
   const { markets } = useNews();
-  const [selectedExchange, setSelectedExchange] = useState('NSE');
   const [selectedTimeframe, setSelectedTimeframe] = useState('1D');
   const [activeIndexId, setActiveIndexId] = useState('nifty50');
 
@@ -124,23 +120,22 @@ export const StockMarketPage = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
       
       {/* Terminal Header */}
-      <div className="pb-6 border-b border-[#ded5c2] flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="pb-6 border-b border-[#e1e6d8] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center space-x-2 text-xs font-mono text-[#946638] uppercase tracking-widest mb-1.5 font-bold">
-            <Activity className="w-4 h-4 text-[#946638]" />
+          <div className="flex items-center space-x-2 text-[11px] font-semibold text-[#4b612e] uppercase tracking-[0.16em] mb-1.5">
+            <Activity className="w-4 h-4 text-[#5c723b]" />
             <span>Financial Intelligence Terminal</span>
           </div>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#1c1917]">
+          <h1 className="font-sans text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-[#152c21]">
             Global Market Exchanges & Currencies
           </h1>
-          <p className="text-xs text-[#574f45] mt-1">
+          <p className="text-xs text-[#566355] mt-1">
             Real-time index movements, tick volumes, and institutional financial telemetry.
           </p>
         </div>
 
-        {/* Live status badge */}
         <div className="flex items-center space-x-3">
-          <div className="flex items-center space-x-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-mono font-bold shadow-sm">
+          <div className="flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#eef2e6] border border-[#cfe0b6] text-[#152c21] text-xs font-mono font-bold shadow-sm">
             <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
             <span>DALAL STREET & WALL STREET: ACTIVE</span>
           </div>
@@ -150,10 +145,7 @@ export const StockMarketPage = () => {
       {/* Main Terminal Overview Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         
-        {/* Left Column: Big Interactive Chart & Indices Selection */}
         <div className="lg:col-span-8 space-y-6">
-          
-          {/* Index Selector Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {allIndices.slice(0, 6).map((idx) => {
               const isSelected = idx.id === activeIndexId;
@@ -164,19 +156,19 @@ export const StockMarketPage = () => {
                   onClick={() => setActiveIndexId(idx.id)}
                   className={`p-4 rounded-2xl border cursor-pointer transition-all ${
                     isSelected
-                      ? 'bg-white border-[#946638] shadow-md ring-1 ring-[#946638]'
-                      : 'bg-white border-[#ded5c2] hover:border-[#bda588]'
+                      ? 'bg-white border-[#4b612e] shadow-md ring-1 ring-[#4b612e]'
+                      : 'bg-white border-[#dce3d1] hover:border-[#9cb675]'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#1c1917]">{idx.name}</span>
+                    <span className="text-xs font-semibold text-[#152c21]">{idx.name}</span>
                     {isPositive ? (
                       <TrendingUp className="w-3.5 h-3.5 text-emerald-600" />
                     ) : (
                       <TrendingDown className="w-3.5 h-3.5 text-rose-600" />
                     )}
                   </div>
-                  <p className="text-lg font-bold font-mono text-[#1c1917] mt-1">
+                  <p className="text-lg font-bold font-mono text-[#152c21] mt-1">
                     {idx.current?.toLocaleString()}
                   </p>
                   <span className={`text-[11px] font-mono font-bold ${isPositive ? 'text-emerald-700' : 'text-rose-700'}`}>
@@ -187,28 +179,26 @@ export const StockMarketPage = () => {
             })}
           </div>
 
-          {/* Interactive Chart Container */}
-          <div className="bg-white rounded-3xl p-6 border border-[#ded5c2] shadow-sm">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-4 border-b border-[#ded5c2] gap-2">
+          <div className="bg-white rounded-[1.75rem] p-6 border border-[#dce3d1] shadow-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-4 border-b border-[#e9eee0] gap-2">
               <div>
-                <h3 className="font-serif text-xl font-bold text-[#1c1917]">
+                <h3 className="font-sans text-xl font-semibold text-[#152c21]">
                   {activeIndex?.name} ({activeIndex?.symbol})
                 </h3>
-                <span className="text-xs text-[#786f63] font-mono">
+                <span className="text-xs text-[#566355] font-mono">
                   Volume: {activeIndex?.volume || '3.5B'} • High: {activeIndex?.high || 25900} • Low: {activeIndex?.low || 25700}
                 </span>
               </div>
 
-              {/* Timeframe selector */}
-              <div className="flex items-center space-x-1 bg-[#ede5d6] p-1 rounded-xl border border-[#ded5c2]">
+              <div className="flex items-center space-x-1 bg-[#eef2e6] p-1 rounded-full border border-[#dce3d1]">
                 {['1D', '1W', '1M', '1Y'].map((tf) => (
                   <button
                     key={tf}
                     onClick={() => setSelectedTimeframe(tf)}
-                    className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors ${
+                    className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors ${
                       selectedTimeframe === tf
-                        ? 'bg-white text-[#1c1917] shadow-sm'
-                        : 'text-[#574f45] hover:text-[#1c1917]'
+                        ? 'bg-[#152c21] text-white shadow-sm'
+                        : 'text-[#566355] hover:text-[#152c21]'
                     }`}
                   >
                     {tf}
@@ -221,55 +211,51 @@ export const StockMarketPage = () => {
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
                   <defs>
-                    <linearGradient id="warmCamelMarketGradient2" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#946638" stopOpacity={0.35} />
-                      <stop offset="95%" stopColor="#946638" stopOpacity={0.0} />
+                    <linearGradient id="avelaSageGradient2" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#5c723b" stopOpacity={0.35} />
+                      <stop offset="95%" stopColor="#5c723b" stopOpacity={0.0} />
                     </linearGradient>
                   </defs>
-                  <XAxis dataKey="time" stroke="#b5a996" tick={{ fontSize: 11, fill: '#786f63' }} />
-                  <YAxis stroke="#b5a996" domain={['dataMin - 50', 'dataMax + 50']} tick={{ fontSize: 11, fill: '#786f63' }} />
+                  <XAxis dataKey="time" stroke="#b6c5a3" tick={{ fontSize: 11, fill: '#566355' }} />
+                  <YAxis stroke="#b6c5a3" domain={['dataMin - 50', 'dataMax + 50']} tick={{ fontSize: 11, fill: '#566355' }} />
                   <Tooltip
                     contentStyle={{
                       backgroundColor: '#ffffff',
-                      borderColor: '#ded5c2',
-                      borderRadius: '0.75rem',
-                      color: '#1c1917',
+                      borderColor: '#dce3d1',
+                      borderRadius: '1rem',
+                      color: '#152c21',
                       fontSize: '12px',
-                      boxShadow: '0 4px 12px rgba(0,0,0,0.08)'
+                      boxShadow: '0 8px 24px rgba(21,44,33,0.1)'
                     }}
                   />
                   <Area
                     type="monotone"
                     dataKey="value"
-                    stroke="#946638"
+                    stroke="#3f5226"
                     strokeWidth={2.5}
                     fillOpacity={1}
-                    fill="url(#warmCamelMarketGradient2)"
+                    fill="url(#avelaSageGradient2)"
                   />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
           </div>
-
         </div>
 
-        {/* Right Column: Gainers, Losers, Currency Matrix */}
         <div className="lg:col-span-4 space-y-6">
-          
-          {/* Top Gainers */}
-          <div className="bg-white rounded-3xl p-6 border border-[#ded5c2] shadow-sm">
-            <h3 className="font-serif text-base font-bold text-[#1c1917] mb-4">
+          <div className="bg-white rounded-[1.5rem] p-6 border border-[#dce3d1] shadow-sm">
+            <h3 className="font-sans text-base font-semibold text-[#152c21] mb-4">
               Top Equities Gainers
             </h3>
             <div className="space-y-3">
               {data.topGainers?.map((stock) => (
-                <div key={stock.symbol} className="flex items-center justify-between p-3 rounded-2xl bg-[#faf7f2] border border-[#ded5c2] text-xs">
+                <div key={stock.symbol} className="flex items-center justify-between p-3 rounded-2xl bg-[#f7f8f3] border border-[#e4ead8] text-xs">
                   <div>
-                    <span className="font-bold text-[#1c1917]">{stock.symbol}</span>
-                    <p className="text-[10px] text-[#786f63]">{stock.name}</p>
+                    <span className="font-bold text-[#152c21]">{stock.symbol}</span>
+                    <p className="text-[10px] text-[#566355]">{stock.name}</p>
                   </div>
                   <div className="text-right font-mono">
-                    <span className="text-[#1c1917] font-semibold">₹{stock.price}</span>
+                    <span className="text-[#152c21] font-semibold">₹{stock.price}</span>
                     <span className="text-emerald-700 text-[10px] block font-bold">+{stock.percent}%</span>
                   </div>
                 </div>
@@ -277,20 +263,19 @@ export const StockMarketPage = () => {
             </div>
           </div>
 
-          {/* Top Losers */}
-          <div className="bg-white rounded-3xl p-6 border border-[#ded5c2] shadow-sm">
-            <h3 className="font-serif text-base font-bold text-[#1c1917] mb-4">
+          <div className="bg-white rounded-[1.5rem] p-6 border border-[#dce3d1] shadow-sm">
+            <h3 className="font-sans text-base font-semibold text-[#152c21] mb-4">
               Top Equities Decliners
             </h3>
             <div className="space-y-3">
               {data.topLosers?.map((stock) => (
-                <div key={stock.symbol} className="flex items-center justify-between p-3 rounded-2xl bg-[#faf7f2] border border-[#ded5c2] text-xs">
+                <div key={stock.symbol} className="flex items-center justify-between p-3 rounded-2xl bg-[#f7f8f3] border border-[#e4ead8] text-xs">
                   <div>
-                    <span className="font-bold text-[#1c1917]">{stock.symbol}</span>
-                    <p className="text-[10px] text-[#786f63]">{stock.name}</p>
+                    <span className="font-bold text-[#152c21]">{stock.symbol}</span>
+                    <p className="text-[10px] text-[#566355]">{stock.name}</p>
                   </div>
                   <div className="text-right font-mono">
-                    <span className="text-[#1c1917] font-semibold">₹{stock.price}</span>
+                    <span className="text-[#152c21] font-semibold">₹{stock.price}</span>
                     <span className="text-rose-700 text-[10px] block font-bold">{stock.percent}%</span>
                   </div>
                 </div>
@@ -298,17 +283,16 @@ export const StockMarketPage = () => {
             </div>
           </div>
 
-          {/* Currency Matrix */}
-          <div className="bg-white rounded-3xl p-6 border border-[#ded5c2] shadow-sm">
-            <h3 className="font-serif text-base font-bold text-[#1c1917] mb-4">
+          <div className="bg-white rounded-[1.5rem] p-6 border border-[#dce3d1] shadow-sm">
+            <h3 className="font-sans text-base font-semibold text-[#152c21] mb-4">
               Forex Rates
             </h3>
             <div className="space-y-2 text-xs">
               {data.currencies?.map((curr) => (
-                <div key={curr.symbol} className="flex items-center justify-between p-2.5 rounded-xl bg-[#faf7f2] border border-[#ded5c2]">
-                  <span className="font-bold text-[#1c1917]">{curr.symbol}</span>
+                <div key={curr.symbol} className="flex items-center justify-between p-2.5 rounded-xl bg-[#f7f8f3] border border-[#e4ead8]">
+                  <span className="font-bold text-[#152c21]">{curr.symbol}</span>
                   <div className="text-right font-mono">
-                    <span className="text-[#1c1917]">{curr.rate}</span>
+                    <span className="text-[#152c21]">{curr.rate}</span>
                     <span className={`text-[10px] ml-2 font-bold ${curr.percent >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
                       {curr.percent >= 0 ? `+${curr.percent}%` : `${curr.percent}%`}
                     </span>
@@ -317,7 +301,6 @@ export const StockMarketPage = () => {
               ))}
             </div>
           </div>
-
         </div>
 
       </div>

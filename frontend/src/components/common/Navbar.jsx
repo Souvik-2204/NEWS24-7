@@ -16,18 +16,17 @@ const NAV_ITEMS = [
 
 export const Navbar = () => {
   return (
-    <nav className="w-full bg-[#fbf9f5] border-b border-[#e5ddcf] py-2.5 transition-colors">
+    <nav className="w-full bg-[#fbfcf9] border-b border-[#e1e6d8] py-2.5 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Category Pills matching editorial newspaper style */}
-        <div className="flex items-center justify-start md:justify-center space-x-1.5 sm:space-x-2.5 overflow-x-auto no-scrollbar py-1">
+        <div className="flex items-center justify-start md:justify-center space-x-1.5 sm:space-x-2 overflow-x-auto no-scrollbar py-0.5">
           <NavLink
             to="/"
             end
             className={({ isActive }) =>
-              `px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider transition-all duration-200 whitespace-nowrap ${
+              `px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-[0.08em] transition-all duration-200 whitespace-nowrap ${
                 isActive
-                  ? 'bg-[#1c1917] text-[#f8f6f0] shadow-sm'
-                  : 'text-[#5c554b] hover:text-[#1c1917] hover:bg-[#ede5d5]'
+                  ? 'bg-[#152c21] text-white shadow-sm'
+                  : 'text-[#566355] hover:text-[#152c21] hover:bg-[#e8eedc]'
               }`
             }
           >
@@ -39,12 +38,12 @@ export const Navbar = () => {
               key={item.path}
               to={item.path}
               className={({ isActive }) =>
-                `px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider transition-all duration-200 whitespace-nowrap ${
+                `px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-[0.08em] transition-all duration-200 whitespace-nowrap ${
                   isActive
-                    ? 'bg-[#1c1917] text-[#f8f6f0] shadow-sm'
+                    ? 'bg-[#152c21] text-white shadow-sm'
                     : item.highlight
-                    ? 'text-[#946638] hover:text-[#784f27] hover:bg-[#ede5d5] font-extrabold'
-                    : 'text-[#5c554b] hover:text-[#1c1917] hover:bg-[#ede5d5]'
+                    ? 'text-[#4b612e] bg-[#eef2e6] hover:bg-[#dce6cb] hover:text-[#152c21] font-bold'
+                    : 'text-[#566355] hover:text-[#152c21] hover:bg-[#e8eedc]'
                 }`
               }
             >
